@@ -1,0 +1,21 @@
+# coins, start date, DB path, tolerance
+coins:
+  - name: Bitcoin
+    binance_symbol: BTCUSDT
+    coingecko_id: bitcoin
+  - name: Ethereum
+    binance_symbol: ETHUSDT
+    coingecko_id: ethereum
+  - name: Litecoin
+    binance_symbol: LTCUSDT
+    coingecko_id: litecoin
+  - name: XRP
+    binance_symbol: XRPUSDT
+    coingecko_id: ripple
+  - name: BNB
+    binance_symbol: BNBUSDT
+    coingecko_id: binancecoin
+
+db_path: data/prices.db
+interval: 1d
+crosscheck_tolerance: 0.02   # placeholder - set and justify after seeing real differences
