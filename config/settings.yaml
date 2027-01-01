@@ -1,18 +1,23 @@
 # coins, start date, DB path, tolerance
 coins:
   - name: Bitcoin
+    ticker: BTC
     binance_symbol: BTCUSDT
     coingecko_id: bitcoin
   - name: Ethereum
+    ticker: ETH
     binance_symbol: ETHUSDT
     coingecko_id: ethereum
   - name: Litecoin
+    ticker: LTC
     binance_symbol: LTCUSDT
     coingecko_id: litecoin
   - name: XRP
+    ticker: XRP
     binance_symbol: XRPUSDT
     coingecko_id: ripple
   - name: BNB
+    ticker: BNB
     binance_symbol: BNBUSDT
     coingecko_id: binancecoin
 
