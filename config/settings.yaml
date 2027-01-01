@@ -18,4 +18,5 @@ coins:
 
 db_path: data/prices.db
 interval: 1d
-crosscheck_tolerance: 0.02   # placeholder - set and justify after seeing real differences
+crosscheck_tolerance: 0.02   # placeholder, will set and justify after seeing real differences
+binance_base_url: https://api.binance.com
