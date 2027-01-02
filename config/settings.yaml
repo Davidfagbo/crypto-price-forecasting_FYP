@@ -23,5 +23,7 @@ coins:
 
 db_path: data/prices.db
 interval: 1d
-crosscheck_tolerance: 0.02   # placeholder, will set and justify after seeing real differences
+crosscheck_tolerance: 0.02   # about 25x the median difference; see docs/decisions.md
 binance_base_url: https://api.binance.com
+coingecko_base_url: https://api.coingecko.com/api/v3
+coingecko_days: 365
