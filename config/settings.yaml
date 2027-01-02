@@ -24,6 +24,9 @@ coins:
 db_path: data/prices.db
 interval: 1d
 crosscheck_tolerance: 0.02   # about 25x the median difference; see docs/decisions.md
+continuity_tolerance: 0.02   # max open vs previous close; 99.9% of days are under 0.84%
+known_open_gaps:             # documented exceptions to continuity_tolerance
+  - {coin: BNB, date: "2017-11-11"}   # 4.48%, first week of BNB trading on Binance
 binance_base_url: https://api.binance.com
 coingecko_base_url: https://api.coingecko.com/api/v3
 coingecko_days: 365

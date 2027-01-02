@@ -11,7 +11,7 @@ This is my Final Year Project for the BSc (Hons) Data Science and Artificial Int
 | Part | Objective | Status |
 | --- | --- | --- |
 | Project skeleton, tests and CI | O7, O8 | Done |
-| Data collection | O1 | In progress |
+| Data collection | O1 | Done |
 | Leak-free features | O2 | Planned |
 | Model training | O3 | Planned |
 | Evaluation against baseline | O4 | Planned |
@@ -52,7 +52,9 @@ docker run fyp
 
 ```
 config/settings.yaml   Coins, database path and other settings
-src/data/              Data collection: Binance and CoinGecko clients, database, backfill and updates
+src/db.py              SQLite database access
+src/ingestion/         Binance and CoinGecko clients, backfill, daily update, cross-check, data checks
+docs/decisions.md      Design decisions, findings and limitations
 data/                  Local SQLite database (not committed)
 tests/                 Automated tests
 ```
@@ -60,6 +62,15 @@ tests/                 Automated tests
 ## Data sources
 
 - **Binance** public market data: daily price and volume history (main source)
-- **CoinGecko** free API: cross-check of recent prices (last 365 days)
+- **CoinGecko** free API: cross-check of recent prices (last 365 days). Price data provided by [CoinGecko](https://www.coingecko.com).
 
 API keys go in a `.env` file in the project root, which is not committed.
+
+## Collecting and checking the data
+
+```bash
+python -m src.ingestion.backfill     # full history, first run only
+python -m src.ingestion.update       # fetch new days since the last run
+python -m src.ingestion.crosscheck   # compare the last 365 days with CoinGecko
+python -m src.ingestion.validate     # gaps, continuity and candle checks
+```
